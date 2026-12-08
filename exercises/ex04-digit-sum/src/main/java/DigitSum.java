@@ -21,7 +21,12 @@ public class DigitSum {
      * @return the sum of its decimal digits
      */
     public static int digitSum(int n) {
-        // TODO: complete
-        return 0;
+        int sumSoFar = 0;
+        int absN = Math.abs(n);
+        while (absN > 0) {
+            sumSoFar += absN % 10;
+            absN = absN / 10;
+        }
+        return sumSoFar;
     }
 }

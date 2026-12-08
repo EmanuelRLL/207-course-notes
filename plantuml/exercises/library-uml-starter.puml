@@ -29,17 +29,89 @@ abstract class Item {
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+' We'll differenciate them by making 2 different classes.
+
+class Dvd {
+{static} + loanPeriodInDays: int = 7
++ getLoanPeriodDays() : int
+}
+
+class Book {
+{static} + loanPeriodInDays: int = 21
++ getLoanPeriodDays() : int
+}
+
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+' We should make a Borrowable subclass and a ReferenceItem subclass of item and make Dvd and Book extend the borrowable subclass.
 
+abstract class BorrowableItem {
+   - onLoan : boolean
+   - heldBy : Member
+   + BorrowableItem(title: String, catalogueNumber: String)
+   + borrow(member : Member) : void
+   + isOnHold() : boolean
+   + placeHold(member : Member) : void
+   + getHolder() : Member
+   + isOnLoan() : boolean
+   + {abstract} getLoanPeriodDays() : int
+}
+class ReferenceItem {
+   + ReferenceItem(title: String, catalogueNumber: String)
+}
+Item <|-- ReferenceItem
+Item <|-- BorrowableItem
+BorrowableItem <|-- Book
+BorrowableItem <|-- Dvd
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+' Both log in with an ID, so login lives in User
+
+abstract class User{
+   - isLoggedIn : boolean
+   - userId : String
+   + User()
+   + logIn(userId : String) : boolean
+   + isLoggedIn() : boolean
+   + getUserId() : String
+}
+class Member{
+  - lateFee : double
+  + Member()
+  + getLateFee() : double
+  + waiveLateFee() : void
+  + placeHold(itemNumber : String) : void
+}
+
+class Librarian{
+  + Librarian()
+  + addItem(item : Item) : void
+  + waiveLateFee(member : Member) : void
+}
+
+User <|-- Member
+User <|-- Librarian
+Member "0..1" <-- BorrowableItem
+Catalogue "1" <-- Member
+Catalogue "1" <-- Librarian
+
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+' In the BorrowableItem abstract class, we have 2 instance attributes: onLoan and heldBy, which holds a boolean, and a Member object, respectivelly.
+' We added methods for retrieving who holds, if the item is onLoan, and to place a holder.
+
+
 
 ' TODO: add the arrows between all of your types.
 
+class Catalogue {
+   - inventory : List<Item>
+   + getInventory() : List<Item>
+   + getItemObjectByNumber(catalogueNumber : String) : Item
+   + addItem(item : Item) : void
+}
+Item "*" <-- Catalogue
 @enduml
