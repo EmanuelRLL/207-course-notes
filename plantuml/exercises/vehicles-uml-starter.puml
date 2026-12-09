@@ -41,7 +41,7 @@ Vehicle <|-- Car
 
 
 class ElectricCar {
-- batteryLevel : Int
+- batteryLevel : int
 + ElectricCar(make : String)
 + maxSpeed() : int
 + charge() : void
